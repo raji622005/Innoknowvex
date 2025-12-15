@@ -1,0 +1,194 @@
+/* Custom CSS for Savoria Landing Page */
+
+/* --- Variables (for Dark Mode) --- */
+:root {
+    /* Light Mode Defaults */
+    --color-primary: #8b0000; /* Dark Red/Maroon */
+    --color-secondary: #f8f9fa; /* Light Gray/Bootstrap Default */
+    --color-text-body: #212529; /* Dark Gray */
+    --color-text-muted: #6c757d;
+    --color-bg-light: #f8f9fa;
+    --color-bg-card: #ffffff;
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    --color-primary: #dc3545; /* Bootstrap Red for emphasis */
+    --color-secondary: #212529; /* Dark Gray BG */
+    --color-text-body: #f8f9fa; /* Light Text */
+    --color-text-muted: #adb5bd;
+    --color-bg-light: #343a40; /* Dark BG for light-subtle */
+    --color-bg-card: #2c3034;
+}
+
+/* --- Global Styles & Typography --- */
+body {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-body);
+    transition: background-color 0.5s, color 0.5s;
+    scroll-padding-top: 5rem; /* For sticky navbar */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-body);
+}
+
+.text-primary {
+    color: var(--color-primary) !important;
+}
+
+.bg-light-subtle {
+    background-color: var(--color-bg-light) !important;
+}
+
+.bg-dark {
+    background-color: var(--color-secondary) !important;
+}
+body.dark-mode .bg-dark {
+    background-color: #0d0d0d !important;
+}
+
+/* --- Navbar (Active Link Highlight) --- */
+.navbar-nav .nav-link {
+    transition: color 0.3s;
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--color-primary) !important;
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-primary);
+}
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-primary) !important;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), 
+                url('../assets/images/hero-bg.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.hero-content {
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay for text readability */
+    backdrop-filter: blur(2px);
+}
+
+/* --- Menu Cards --- */
+.menu-card {
+    border: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--color-bg-card);
+    overflow: hidden;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.menu-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    filter: brightness(0.9);
+}
+
+/* Today's Special Badge Placement */
+#special-badge-1 {
+    z-index: 10;
+}
+
+/* --- Gallery & Lightbox --- */
+.gallery-thumb {
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.3s;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.gallery-thumb:hover {
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+/* Style for the Lightbox Modal */
+.modal-content {
+    background-color: var(--color-bg-card);
+    color: var(--color-text-body);
+}
+
+/* --- Google Map Iframe --- */
+.map-responsive {
+    overflow: hidden;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    position: relative;
+    height: 0;
+}
+
+.map-responsive iframe {
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    border: 0;
+}
+
+/* --- Dark Mode Toggle --- */
+.fixed-top-end {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1030; /* Above navbar */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.fixed-top-end i {
+    font-size: 1.25rem;
+}
+
+/* General Dark Mode Styling */
+body.dark-mode {
+    background-color: #121212 !important;
+}
+body.dark-mode .bg-light-subtle {
+    background-color: #1f1f1f !important;
+}
+body.dark-mode .bg-dark {
+    background-color: #000000 !important;
+}
+body.dark-mode .navbar {
+    background-color: #000000 !important;
+}
+body.dark-mode .card {
+    background-color: #1f1f1f !important;
+    border-color: #333;
+}
+body.dark-mode .form-control {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+}
+body.dark-mode .form-control:focus {
+    background-color: #333;
+    color: #fff;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+body.dark-mode .text-muted {
+    color: var(--color-text-muted) !important;
+}
+body.dark-mode .text-body {
+    color: var(--color-text-body) !important;
+}
+body.dark-mode .modal-content {
+    background-color: #1f1f1f;
+}
